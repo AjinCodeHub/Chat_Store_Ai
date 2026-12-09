@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fresh Market Color Palette */
+  --color-bg: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-ink: #1B1F1D;
+  --color-muted: #6B726E;
+  --color-border: #E7E2D9;
+  --color-primary: #1F6F4A;
+  --color-primary-dark: #14523A;
+  --color-primary-tint: #E4F2EA;
+  --color-accent: #E8512F;
+  --color-accent-tint: #FDEAE4;
+  --color-amber: #F5B83D;
+  --color-amber-tint: #FEF3D6;
+  --color-danger: #D13B3B;
+  --color-danger-tint: #FBE5E5;
+
+  /* Order status colors */
+  --color-status-placed: #2F6FEB;
+  --color-status-placed-tint: #E6EEFD;
+  --color-status-delivery: #6B4FD8;
+  --color-status-delivery-tint: #EEEAFB;
+
+  /* Typography */
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Soft elevation */
+  --shadow-card: 0 1px 2px rgba(27, 31, 29, 0.06), 0 4px 12px rgba(27, 31, 29, 0.04);
+  --shadow-popover: 0 8px 24px rgba(27, 31, 29, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-ink);
+    background-color: var(--color-bg);
+    margin: 0;
+    padding: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes fm-typing-dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.animate-typing-dot {
+  animation: fm-typing-dot 1.2s infinite ease-in-out;
+}
+
+@keyframes fm-slide-in-right {
+  from {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: fm-slide-in-right 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-typing-dot,
+  .animate-slide-in {
+    animation: none;
+  }
+}
